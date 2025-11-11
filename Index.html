@@ -1,0 +1,739 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Responsive Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cal+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-bg: #000000;
+            --primary-text: #ffffff;
+            --accent-color: #4f46e5;
+            --accent-hover: #6366f1;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --breakpoint-mobile: 768px;
+            --breakpoint-tablet: 1024px;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--primary-text);
+            /* Body text - Poppins */
+            font-family: 'Poppins', system-ui, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Hero headline - Bebas Neue */
+        h1 {
+            font-family: 'Bebas Neue', system-ui, sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: 2px;
+        }
+
+        /* Section headings - Bebas Neue */
+        h2 {
+            font-family: 'Bebas Neue', system-ui, sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            letter-spacing: 1.5px;
+        }
+
+        /* UI elements - Cal Sans */
+        .btn, .nav-links a, .logo {
+            font-family: 'Cal Sans', system-ui, sans-serif;
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        a {
+            color: var(--primary-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus,
+        a:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* Layout */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--primary-text);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(30, 30, 30, 0.8) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(79, 70, 229, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .footer {
+            background-color: var(--gray-800);
+            padding: var(--spacing-lg) 0 var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        /* Components */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-text);
+            padding: 0.75rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .card {
+            background-color: var(--gray-800);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: var(--spacing-sm);
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card h3 {
+            font-family: 'Cal Sans', system-ui, sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .theme-switcher {
+            position: fixed;
+            bottom: var(--spacing-md);
+            right: var(--spacing-md);
+            background-color: var(--gray-800);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .theme-switcher:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background-color: var(--gray-800);
+            z-index: 1001;
+            padding: var(--spacing-xl) var(--spacing-md);
+            transition: var(--transition);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            margin-top: var(--spacing-lg);
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: var(--spacing-sm);
+            font-size: 1.2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .mobile-nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .close-nav {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: none;
+            color: var(--primary-text);
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-nav:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            /* Tablet styles */
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .two-column.reverse-on-mobile > :first-child {
+                order: 2;
+            }
+            
+            .two-column.reverse-on-mobile > :last-child {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobile styles */
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                text-align: center;
+            }
+            
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                justify-content: center;
+            }
+            
+            section {
+                padding: var(--spacing-lg) 0;
+            }
+        }
+
+        /* Light theme styles */
+        body.light-theme {
+            --primary-bg: #ffffff;
+            --primary-text: #000000;
+            --gray-800: #f3f4f6;
+            --gray-700: #e5e7eb;
+        }
+
+        /* Animation for hero text */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1, .hero p, .hero .btn {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .hero p {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .hero .btn {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">MODERN</a>
+            
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-nav" id="closeNav" aria-label="Close navigation menu">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#features" class="nav-link">Features</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>BUILD MODERN WEBSITES</h1>
+            <p>Create stunning, responsive websites with clean design and modern technologies. Perfect for any screen size and device.</p>
+            <a href="#features" class="btn">Explore Features</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2>Our Features</h2>
+            <p>Discover what makes our approach unique and effective for your projects.</p>
+            
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.4 15C19.2662 15.3044 19.1776 15.6303 19.138 15.9657C19.0984 16.301 19.1084 16.6413 19.1675 16.9733C19.2266 17.3053 19.3338 17.6244 19.4848 17.9182C19.6358 18.212 19.8284 18.4766 20.055 18.7022C20.2816 18.9278 20.5391 19.1115 20.8171 19.2462C21.0951 19.3809 21.3898 19.4648 21.6896 19.4947C21.9894 19.5246 22.29 19.5 22.5814 19.422C22.8728 19.344 23.1507 19.2137 23.403 19.0363C23.6553 18.8589 23.8783 18.6369 24.0622 18.3798C24.2461 18.1227 24.3881 17.8344 24.4821 17.5271C24.5761 17.2198 24.6207 16.8979 24.614 16.5747L24.6 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.60002 15C4.73383 15.3044 4.82243 15.6303 4.862 15.9657C4.90158 16.301 4.89159 16.6413 4.83248 16.9733C4.77337 17.3053 4.66619 17.6244 4.51519 17.9182C4.36419 18.212 4.17158 18.4766 3.94498 18.7022C3.71838 18.9278 3.4609 19.1115 3.18291 19.2462C2.90492 19.3809 2.61022 19.4648 2.31042 19.4947C2.01062 19.5246 1.71002 19.5 1.41862 19.422C1.12722 19.344 0.849347 19.2137 0.597023 19.0363C0.344699 18.8589 0.121665 18.6369 -0.0622452 18.3798C-0.246156 18.1227 -0.388149 17.8344 -0.482142 17.5271C-0.576135 17.2198 -0.620739 16.8979 -0.614015 16.5747L-0.600025 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15 4.60001C15.3044 4.4662 15.6303 4.3776 15.9657 4.33802C16.301 4.29845 16.6413 4.30844 16.9733 4.36755C17.3053 4.42666 17.6244 4.53384 17.9182 4.68484C18.212 4.83584 18.4766 5.02845 18.7022 5.25505C18.9278 5.48165 19.1115 5.73913 19.2462 6.01712C19.3809 6.29511 19.4648 6.58981 19.4947 6.88961C19.5246 7.18941 19.5 7.49001 19.422 7.78141C19.344 8.07281 19.2137 8.35068 19.0363 8.60301C18.8589 8.85533 18.6369 9.07836 18.3798 9.26227C18.1227 9.44618 17.8344 9.58818 17.5271 9.68217C17.2198 9.77616 16.8979 9.82076 16.5747 9.81404L16 9.80005" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15 19.4C15.3044 19.5338 15.6303 19.6224 15.9657 19.662C16.301 19.7016 16.6413 19.6916 16.9733 19.6325C17.3053 19.5734 17.6244 19.4662 17.9182 19.3152C18.212 19.1642 18.4766 18.9716 18.7022 18.745C18.9278 18.5184 19.1115 18.2609 19.2462 17.9829C19.3809 17.7049 19.4648 17.4102 19.4947 17.1104C19.5246 16.8106 19.5 16.51 19.422 16.2186C19.344 15.9272 19.2137 15.6493 19.0363 15.397C18.8589 15.1447 18.6369 14.9217 18.3798 14.7378C18.1227 14.5538 17.8344 14.4118 17.5271 14.3178C17.2198 14.2239 16.8979 14.1793 16.5747 14.186L16 14.2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Our websites look perfect on any device, from mobile phones to desktop computers, with fluid layouts and adaptive components.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9.08997 9.00001C9.32507 8.33167 9.78912 7.76811 10.3999 7.40914C11.0107 7.05016 11.7289 6.91894 12.4271 7.03872C13.1254 7.1585 13.7588 7.52153 14.215 8.06353C14.6713 8.60554 14.921 9.29153 14.92 10C14.92 12 11.92 13 11.92 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 17H12.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Modern Technologies</h3>
+                    <p>We use the latest web technologies including HTML5, CSS3, and vanilla JavaScript to create fast, efficient websites.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 2V8H20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 13H8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 17H8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 9H9H8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Clean Code</h3>
+                    <p>Our code is well-organized, commented, and follows best practices for maintainability and performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="two-column reverse-on-mobile">
+                <div>
+                    <h2>About Us</h2>
+                    <p>We are a team of passionate developers and designers dedicated to creating exceptional web experiences. Our focus is on clean design, modern technologies, and user-centered solutions.</p>
+                    <p>With years of experience in the industry, we understand what it takes to build websites that not only look great but also perform excellently across all devices and platforms.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+                <div>
+                    <img src="https://via.placeholder.com/600x400" alt="Our team working together">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p>Have a project in mind? Get in touch with us to discuss how we can help bring your ideas to life.</p>
+            
+            <div class="two-column">
+                <div>
+                    <form id="contactForm">
+                        <div style="margin-bottom: var(--spacing-sm);">
+                            <input type="text" placeholder="Your Name" style="width: 100%; padding: 0.75rem; border-radius: var(--border-radius); border: 1px solid var(--gray-700); background-color: var(--gray-800); color: var(--primary-text);">
+                        </div>
+                        <div style="margin-bottom: var(--spacing-sm);">
+                            <input type="email" placeholder="Your Email" style="width: 100%; padding: 0.75rem; border-radius: var(--border-radius); border: 1px solid var(--gray-700); background-color: var(--gray-800); color: var(--primary-text);">
+                        </div>
+                        <div style="margin-bottom: var(--spacing-sm);">
+                            <textarea placeholder="Your Message" rows="5" style="width: 100%; padding: 0.75rem; border-radius: var(--border-radius); border: 1px solid var(--gray-700); background-color: var(--gray-800); color: var(--primary-text); resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div>
+                    <h3>Our Information</h3>
+                    <p>Email: info@example.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Address: 123 Web Street, Digital City</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="logo">MODERN</div>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div>
+                <p>&copy; 2023 Modern Website. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher" id="themeSwitcher" aria-label="Toggle light/dark theme">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 1V3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 21V23" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.22 4.22L5.64 5.64" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.36 18.36L19.78 19.78" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1 12H3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12H23" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.22 19.78L5.64 18.36" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.36 5.64L19.78 4.22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const closeNav = document.getElementById('closeNav');
+        const overlay = document.getElementById('overlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        function toggleMobileNav() {
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', mobileNav.classList.contains('active'));
+        }
+        
+        hamburger.addEventListener('click', toggleMobileNav);
+        closeNav.addEventListener('click', toggleMobileNav);
+        overlay.addEventListener('click', toggleMobileNav);
+        
+        // Close mobile nav when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', toggleMobileNav);
+        });
+        
+        // Theme Switcher
+        const themeSwitcher = document.getElementById('themeSwitcher');
+        const body = document.body;
+        
+        themeSwitcher.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            
+            // Update theme switcher icon
+            const icon = themeSwitcher.querySelector('svg');
+            if (body.classList.contains('light-theme')) {
+                icon.innerHTML = `
+                    <path d="M21 12.79C20.8427 13.4922 20.5594 14.1622 20.1612 14.7702C19.763 15.3782 19.2563 15.9141 18.6644 16.3518C18.0725 16.7895 17.4053 17.1217 16.6958 17.3324C15.9863 17.5431 15.2462 17.6288 14.508 17.5858C13.7698 17.5428 13.0463 17.3718 12.371 17.0811C11.6957 16.7904 11.0799 16.3851 10.5534 15.885C10.0269 15.3849 9.59852 14.7988 9.28937 14.1558C8.98022 13.5128 8.79545 12.8238 8.744 12.12C8.69255 11.4162 8.77533 10.7095 8.98769 10.0371C9.20006 9.36473 9.53816 8.73839 9.984 8.19003C8.93987 8.523 7.97783 9.07807 7.16497 9.81699C6.35211 10.5559 5.70744 11.4602 5.275 12.4662C4.84256 13.4722 4.63273 14.5558 4.659 15.6465C4.68527 16.7372 4.94701 17.8097 5.427 18.791C5.90699 19.7723 6.59485 20.6397 7.445 21.333C8.29515 22.0263 9.28789 22.5297 10.354 22.809C11.4201 23.0883 12.5345 23.1371 13.621 22.952C14.7075 22.7669 15.7405 22.3524 16.647 21.735C17.5535 21.1176 18.3127 20.3115 18.871 19.374C19.4293 18.4365 19.7733 17.3894 19.879 16.304C19.9847 15.2186 19.8496 14.1212 19.483 13.091" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                `;
+            } else {
+                icon.innerHTML = `
+                    <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 1V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 21V23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.22 4.22L5.64 5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.36 18.36L19.78 19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.22 19.78L5.64 18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                `;
+            }
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            contactForm.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
